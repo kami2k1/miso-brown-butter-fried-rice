@@ -26,6 +26,9 @@ Tips: (1) Cold day-old rice only - warm rice steams and clumps. (2) Leave rice u
 
 
 def main():
+    # The gate admits UTF-8 text of 1 to 1000 characters; refuse to
+    # write anything outside it rather than submit an invalid entry.
+    assert 1 <= len(RECIPE) <= 1000, "recipe must be 1-1000 characters"
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
